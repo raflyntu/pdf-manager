@@ -1,0 +1,19 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DokumenController;
+use App\Http\Controllers\ExcelController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
+Route::post('/dokumen', [DokumenController::class, 'store'])->name('dokumen.store');
+Route::get('/dokumen/{dokumen}/lihat', [DokumenController::class, 'show'])->name('dokumen.show');
+Route::get('/dokumen/{dokumen}/download', [DokumenController::class, 'download'])->name('dokumen.download');
+Route::post('/dokumen/merge', [DokumenController::class, 'merge'])->name('dokumen.merge');
+Route::post('/dokumen/split', [DokumenController::class, 'split'])->name('dokumen.split');
+
+Route::post('/excel/import', [ExcelController::class, 'import'])->name('excel.import');
+Route::get('/excel/export', [ExcelController::class, 'export'])->name('excel.export');
